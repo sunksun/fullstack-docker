@@ -1,31 +1,17 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: attractions_mysql
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      TZ: Asia/Bangkok
-    ports:
-      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-    networks: [stack]
-
+  # ลบ mysql service ออก - ใช้ MySQL ของ VPS แทน
+  
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
     restart: unless-stopped
     environment:
-      PMA_HOST: mysql
+      PMA_HOST: host.docker.internal  # เชื่อมต่อ MySQL ของ VPS
       PMA_PORT: 3306
       UPLOAD_LIMIT: 256M
     ports:
-      - "${PHPMYADMIN_PORT:-8888}:80"
-    depends_on: [mysql]
+      - "${PHPMYADMIN_PORT:-8081}:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks: [stack]
 
   api:
@@ -34,15 +20,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: ${API_PORT}
-      DB_HOST: mysql
-      DB_PORT: ${DB_PORT}
+      DB_HOST: host.docker.internal  # เชื่อมต่อ MySQL ของ VPS
+      DB_PORT: 3306
       DB_NAME: ${MYSQL_DATABASE}
       DB_USER: ${MYSQL_USER}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       TZ: Asia/Bangkok
     ports:
       - "${API_PORT:-3001}:3001"
-    depends_on: [mysql]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks: [stack]
 
   frontend:
@@ -57,9 +44,6 @@ services:
       - "${FRONTEND_PORT:-3000}:3000"
     depends_on: [api]
     networks: [stack]
-
-volumes:
-  mysql_data:
 
 networks:
   stack:
