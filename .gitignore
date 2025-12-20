@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables - NEVER commit these!
+.env
+.env.local
+.env.production
+.env.development
+*.env
+
+# Database credentials
+db_credentials.txt
+credentials.txt
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# PM2 files
+ecosystem.config.js
+.pm2/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+logs/
+*.log
+pm2-*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
