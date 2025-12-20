@@ -10,7 +10,9 @@ yarn-error.log*
 .env.local
 .env.production
 .env.development
-*.env
+
+# Keep .env.example for template
+!.env.example
 
 # Database credentials
 db_credentials.txt
