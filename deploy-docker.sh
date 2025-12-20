@@ -98,13 +98,19 @@ if ! command -v docker &> /dev/null; then
     exit 1
 fi
 
-if ! command -v docker-compose &> /dev/null && ! docker compose version &> /dev/null; then
+# ตรวจสอบว่ามี docker compose (แบบใหม่) หรือ docker-compose (แบบเก่า)
+DOCKER_COMPOSE_CMD=""
+if command -v docker-compose &> /dev/null; then
+    DOCKER_COMPOSE_CMD="docker-compose"
+elif docker compose version &> /dev/null 2>&1; then
+    DOCKER_COMPOSE_CMD="docker compose"
+else
     print_error "Docker Compose is not installed!"
     print_info "Please install Docker Compose first"
     exit 1
 fi
 
-print_success "Docker is installed"
+print_success "Docker is installed (using: $DOCKER_COMPOSE_CMD)"
 
 ##############################################################################
 # ตรวจสอบว่า Port ว่างหรือไม่
@@ -150,7 +156,7 @@ print_success "All ports are available"
 ##############################################################################
 
 print_info "Stopping old containers (if any)..."
-docker-compose down --remove-orphans 2>/dev/null || true
+$DOCKER_COMPOSE_CMD down --remove-orphans 2>/dev/null || true
 print_success "Old containers stopped"
 
 ##############################################################################
@@ -160,7 +166,7 @@ print_success "Old containers stopped"
 print_header "📦 Building and Starting Containers"
 
 print_info "This may take a few minutes..."
-docker-compose up -d --build
+$DOCKER_COMPOSE_CMD up -d --build
 
 ##############################################################################
 # รอให้ services พร้อม
@@ -174,7 +180,7 @@ sleep 10
 ##############################################################################
 
 print_header "📊 Container Status"
-docker-compose ps
+$DOCKER_COMPOSE_CMD ps
 
 ##############################################################################
 # ทดสอบการทำงาน
@@ -216,13 +222,13 @@ echo ""
 
 echo "📝 Useful Commands:"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "View logs:        docker-compose logs -f"
-echo "View API logs:    docker-compose logs -f api"
-echo "Restart all:      docker-compose restart"
-echo "Stop all:         docker-compose stop"
-echo "Start all:        docker-compose start"
-echo "Remove all:       docker-compose down"
-echo "Remove with data: docker-compose down -v"
+echo "View logs:        $DOCKER_COMPOSE_CMD logs -f"
+echo "View API logs:    $DOCKER_COMPOSE_CMD logs -f api"
+echo "Restart all:      $DOCKER_COMPOSE_CMD restart"
+echo "Stop all:         $DOCKER_COMPOSE_CMD stop"
+echo "Start all:        $DOCKER_COMPOSE_CMD start"
+echo "Remove all:       $DOCKER_COMPOSE_CMD down"
+echo "Remove with data: $DOCKER_COMPOSE_CMD down -v"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 

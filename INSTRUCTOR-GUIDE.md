@@ -374,7 +374,7 @@ student* hard nproc 200
 # สคริปต์ลบทุกอย่างของนักศึกษา
 for i in {01..40}; do
     echo "Cleaning student$i..."
-    sudo -u student$i bash -c "cd ~/fullstack-docker && docker-compose down -v" 2>/dev/null || true
+    sudo -u student$i bash -c "cd ~/fullstack-docker && docker compose down -v" 2>/dev/null || true
     sudo userdel -r student$i 2>/dev/null || true
 done
 

@@ -207,21 +207,21 @@ PHPMYADMIN_PORT=8001
 
 ```bash
 # ดูสถานะ
-docker-compose ps
+docker compose ps
 
 # ดู logs
-docker-compose logs -f
+docker compose logs -f
 
 # Restart
-docker-compose restart
+docker compose restart
 
 # Stop/Start
-docker-compose stop
-docker-compose start
+docker compose stop
+docker compose start
 
 # ลบทั้งหมด
-docker-compose down
-docker-compose down -v  # รวม volumes
+docker compose down
+docker compose down -v  # รวม volumes
 ```
 
 ---
@@ -238,8 +238,8 @@ sudo lsof -i :3001
 ### Container Won't Start
 
 ```bash
-docker-compose logs api
-docker-compose logs mysql
+docker compose logs api
+docker compose logs mysql
 ```
 
 ### Database Connection Failed
@@ -249,7 +249,7 @@ docker-compose logs mysql
 cat .env
 
 # Restart containers
-docker-compose restart
+docker compose restart
 ```
 
 ---

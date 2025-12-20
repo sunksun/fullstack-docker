@@ -158,52 +158,52 @@ curl http://localhost:3001/attractions
 
 ```bash
 cd ~/fullstack-docker
-docker-compose ps
+docker compose ps
 ```
 
 ### ดู Logs
 
 ```bash
 # ดู logs ทั้งหมด
-docker-compose logs -f
+docker compose logs -f
 
 # ดู logs เฉพาะ API
-docker-compose logs -f api
+docker compose logs -f api
 
 # ดู logs เฉพาะ Frontend
-docker-compose logs -f frontend
+docker compose logs -f frontend
 
 # ดู logs เฉพาะ MySQL
-docker-compose logs -f mysql
+docker compose logs -f mysql
 ```
 
 ### Restart Services
 
 ```bash
 # Restart ทั้งหมด
-docker-compose restart
+docker compose restart
 
 # Restart เฉพาะ API
-docker-compose restart api
+docker compose restart api
 
 # Restart เฉพาะ Frontend
-docker-compose restart frontend
+docker compose restart frontend
 ```
 
 ### Stop/Start
 
 ```bash
 # Stop ทั้งหมด
-docker-compose stop
+docker compose stop
 
 # Start ทั้งหมด
-docker-compose start
+docker compose start
 
 # Stop และลบ containers
-docker-compose down
+docker compose down
 
 # Stop และลบทั้ง containers และ volumes
-docker-compose down -v
+docker compose down -v
 ```
 
 ---
@@ -218,7 +218,7 @@ cd ~/fullstack-docker
 git pull origin main
 
 # 2. Rebuild และ restart
-docker-compose up -d --build
+docker compose up -d --build
 ```
 
 ---
@@ -232,7 +232,7 @@ docker-compose up -d --build
 sudo lsof -i :3001
 
 # หยุด containers
-docker-compose down
+docker compose down
 
 # แก้ไข port ในไฟล์ .env
 nano .env
@@ -245,26 +245,26 @@ nano .env
 
 ```bash
 # ดู logs
-docker-compose logs api
+docker compose logs api
 
 # ลอง rebuild
-docker-compose up -d --build --force-recreate
+docker compose up -d --build --force-recreate
 ```
 
 ### ปัญหา: API ไม่เชื่อมต่อ Database
 
 ```bash
 # ตรวจสอบว่า MySQL container ทำงาน
-docker-compose ps
+docker compose ps
 
 # ดู logs ของ MySQL
-docker-compose logs mysql
+docker compose logs mysql
 
 # ตรวจสอบ .env file
 cat .env
 
 # Restart ทั้งหมด
-docker-compose restart
+docker compose restart
 ```
 
 ### ปัญหา: Frontend ไม่แสดงข้อมูล
@@ -274,10 +274,10 @@ docker-compose restart
 curl http://localhost:3001/health
 
 # 2. ดู logs ของ Frontend
-docker-compose logs frontend
+docker compose logs frontend
 
 # 3. Rebuild Frontend
-docker-compose up -d --build frontend
+docker compose up -d --build frontend
 ```
 
 ---
@@ -307,7 +307,7 @@ docker system df
 ### เข้าสู่ MySQL Container
 
 ```bash
-docker-compose exec mysql mysql -u student01 -p
+docker compose exec mysql mysql -u student01 -p
 ```
 
 ใส่รหัสผ่านที่ตั้งไว้ใน `.env`
@@ -351,7 +351,7 @@ Login:
 
 ```bash
 # หยุดและลบทุกอย่าง (รวม database)
-docker-compose down -v
+docker compose down -v
 
 # ลบ images ที่ไม่ใช้แล้ว
 docker image prune -a
@@ -370,7 +370,7 @@ docker volume prune
 - [ ] Clone โปรเจคสำเร็จ
 - [ ] สร้างและแก้ไขไฟล์ `.env` ถูกต้อง
 - [ ] รัน `./deploy-docker.sh` สำเร็จ
-- [ ] `docker-compose ps` แสดง containers ทุกตัวเป็น `Up`
+- [ ] `docker compose ps` แสดง containers ทุกตัวเป็น `Up`
 - [ ] API `/health` ตอบกลับ `{"status":"ok","db":true}`
 - [ ] API `/attractions` ส่งข้อมูล 12 รายการ
 - [ ] เปิด Frontend ในเบราว์เซอร์ได้และแสดงข้อมูล
@@ -382,9 +382,9 @@ docker volume prune
 
 หากพบปัญหา:
 
-1. ดู logs ด้วย `docker-compose logs -f`
+1. ดู logs ด้วย `docker compose logs -f`
 2. ตรวจสอบ `.env` file
-3. ลอง restart ด้วย `docker-compose restart`
+3. ลอง restart ด้วย `docker compose restart`
 4. ถามอาจารย์หรือผู้ช่วยสอน
 
 ---
